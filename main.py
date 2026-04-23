@@ -303,13 +303,14 @@ def setup_database():
     )
     """)
 
-    # 👇 ADD THIS
+    
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS Logs (
         log_id INTEGER PRIMARY KEY AUTOINCREMENT,
         user_id INTEGER,
         action TEXT,
-        timestamp TEXT
+        timestamp TEXT,
+        status TEXT
     )
     """)
 
