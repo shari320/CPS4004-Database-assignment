@@ -8,6 +8,24 @@ current_user_id = None
 conn = sqlite3.connect("database.db")
 cursor = conn.cursor()
 
+import sqlite3
+
+def setup_database():
+    conn = sqlite3.connect("database.db")
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS Users (
+        user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE,
+        password_hash TEXT,
+        role TEXT
+    )
+    """)
+
+    conn.commit()
+    conn.close()
+
 def hash_password(password):
     return hashlib.sha256(password.encode()).hexdigest()
 
@@ -270,6 +288,33 @@ def menu(user_id, role):
 
         else:
             print("Invalid or unauthorised option")
+
+def setup_database():
+    conn = sqlite3.connect("database.db")
+    cursor = conn.cursor()
+
+    # Users table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS Users (
+        user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE,
+        password_hash TEXT,
+        role TEXT
+    )
+    """)
+
+    # 👇 ADD THIS
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS Logs (
+        log_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER,
+        action TEXT,
+        timestamp TEXT
+    )
+    """)
+
+    conn.commit()
+    conn.close()
 
 while True:
     print("\n1. Register")
