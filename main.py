@@ -289,10 +289,6 @@ def menu(user_id, role):
         else:
             print("Invalid or unauthorised option")
 
-def setup_database():
-    conn = sqlite3.connect("database.db")
-    cursor = conn.cursor()
-
     # Users table
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS Users (
